@@ -1,307 +1,257 @@
--- سكربت ESP متقدم ومحسن الأداء | ♕المطور عمر♕
--- الإصدار 2.2 | تلوين الجسم بالبنفسجي الشفاف + إطار أبيض شفاف (أداء محسن)
-
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-local player = Players.LocalPlayer
-
-local gui = Instance.new("ScreenGui")
-gui.Name = "ESP_Advanced"
-gui.Parent = player.PlayerGui
-gui.ResetOnSpawn = false
-
--- ================== الزر الجانبي (قابل للتحريك) ==================
-local toggleBtn = Instance.new("TextButton")
-toggleBtn.Size = UDim2.new(0, 55, 0, 55)
-toggleBtn.Position = UDim2.new(0.95, -65, 0.5, -27)
-toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 200)
-toggleBtn.BorderSizePixel = 2
-toggleBtn.BorderColor3 = Color3.fromRGB(255, 255, 255)
-toggleBtn.Font = Enum.Font.GothamBold
-toggleBtn.TextSize = 16
-toggleBtn.Text = "ESP"
-toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-toggleBtn.Parent = gui
-toggleBtn.Active = true
-toggleBtn.Draggable = true
-
-local devToggle = Instance.new("TextLabel")
-devToggle.Size = UDim2.new(1, 0, 0, 20)
-devToggle.Position = UDim2.new(0, 0, 0.7, 0)
-devToggle.BackgroundTransparency = 1
-devToggle.Font = Enum.Font.GothamBold
-devToggle.Text = "♕عمر♕"
-devToggle.TextColor3 = Color3.fromRGB(255, 215, 0)
-devToggle.TextSize = 14
-devToggle.Parent = toggleBtn
-
--- ================== الواجهة الرئيسية ==================
-local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 350, 0, 300)
-frame.Position = UDim2.new(0.5, -175, 0.5, -150)
-frame.BackgroundColor3 = Color3.fromRGB(0, 20, 40)
-frame.BackgroundTransparency = 0.15
-frame.BorderSizePixel = 2
-frame.BorderColor3 = Color3.fromRGB(0, 150, 200)
-frame.Active = true
-frame.Draggable = true
-frame.Visible = false
-frame.Parent = gui
-
-local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 35)
-title.Position = UDim2.new(0, 0, 0, 2)
-title.BackgroundTransparency = 1
-title.Font = Enum.Font.GothamBold
-title.Text = "🔍 ESP Advanced"
-title.TextColor3 = Color3.fromRGB(0, 200, 255)
-title.TextSize = 22
-title.Parent = frame
-
-local devCorner = Instance.new("TextLabel")
-devCorner.Size = UDim2.new(0.5, 0, 0, 25)
-devCorner.Position = UDim2.new(0.5, 0, 0, 2)
-devCorner.BackgroundTransparency = 1
-devCorner.Font = Enum.Font.GothamBold
-devCorner.Text = "♕المطور عمر♕"
-devCorner.TextColor3 = Color3.fromRGB(255, 215, 0)
-devCorner.TextSize = 16
-devCorner.TextXAlignment = Enum.TextXAlignment.Right
-devCorner.Parent = frame
-
-local madeByLabel = Instance.new("TextLabel")
-madeByLabel.Size = UDim2.new(1, 0, 0, 25)
-madeByLabel.Position = UDim2.new(0, 0, 0.9, 0)
-madeByLabel.BackgroundTransparency = 1
-madeByLabel.Font = Enum.Font.GothamBold
-madeByLabel.Text = "صنع بواسطة ♕عمر♕"
-madeByLabel.TextColor3 = Color3.fromRGB(255, 215, 0)
-madeByLabel.TextSize = 16
-madeByLabel.TextXAlignment = Enum.TextXAlignment.Left
-madeByLabel.Parent = frame
-
--- أزرار التبويب
-local tabs = {"ESP", "إعدادات", "معلومات"}
-local tabButtons = {}
-local currentTab = "ESP"
-
-local contentFrame = Instance.new("Frame")
-contentFrame.Size = UDim2.new(0.9, 0, 0.65, 0)
-contentFrame.Position = UDim2.new(0.05, 0, 0.28, 0)
-contentFrame.BackgroundTransparency = 1
-contentFrame.Parent = frame
-
-for i, tabName in ipairs(tabs) do
-    local btn = Instance.new("TextButton")
-    btn.Size = UDim2.new(0.3, 0, 0, 25)
-    btn.Position = UDim2.new(0.05 + (i-1) * 0.32, 0, 0.15, 0)
-    btn.BackgroundColor3 = Color3.fromRGB(30, 50, 70)
-    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    btn.Font = Enum.Font.GothamBold
-    btn.TextSize = 14
-    btn.Text = tabName
-    btn.Parent = frame
-    tabButtons[tabName] = btn
-    
-    btn.MouseButton1Click:Connect(function()
-        currentTab = tabName
-        for _, b in pairs(tabButtons) do
-            b.BackgroundColor3 = Color3.fromRGB(30, 50, 70)
-        end
-        btn.BackgroundColor3 = Color3.fromRGB(0, 100, 150)
-        updateContent(tabName)
-    end)
+local _0x0001 = _0x0002:_0x0003(string.char(80, 108, 97, 121, 101, 114, 115))
+local _0x0004 = _0x0002:_0x0003(string.char(82, 117, 110, 83, 101, 114, 118, 105, 99, 101))
+local _0x0005 = _0x0001._0x0006
+local _0x0007 = _0x0008._0x0009(string.char(83, 99, 114, 101, 101, 110, 71, 117, 105))
+_0x0007._0x000a = string.char(69, 83, 80, 95, 65, 100, 118, 97, 110, 99, 101, 100)
+_0x0007._0x000b = _0x0005._0x000c
+_0x0007._0x000d = false
+local _0x000e = _0x0008._0x0009(string.char(84, 101, 120, 116, 66, 117, 116, 116, 111, 110))
+_0x000e._0x000f = _0x0010._0x0009(0, 55, 0, 55)
+_0x000e._0x0011 = _0x0010._0x0009(0.95, -65, 0.5, -27)
+_0x000e._0x0012 = _0x0013._0x0014(0, 150, (600 / 3))
+_0x000e._0x0015 = 2
+_0x000e._0x0016 = _0x0013._0x0014(255, (338 - 83), 255)
+_0x000e._0x0017 = _0x0018._0x0017._0x0019
+_0x000e._0x001a = (64 / 4)
+_0x000e._0x001b = string.char(69, 83, 80)
+_0x000e._0x001c = _0x0013._0x0014(255, (765 / 3), (349 - 94))
+_0x000e._0x000b = _0x0007
+_0x000e._0x001d = true
+_0x000e._0x001e = true
+local _0x001f = _0x0008._0x0009(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108))
+_0x001f._0x000f = _0x0010._0x0009(1, 0, 0, 20)
+_0x001f._0x0011 = _0x0010._0x0009(0, 0, 0.7, 0)
+_0x001f._0x0020 = 1
+_0x001f._0x0017 = _0x0018._0x0017._0x0019
+_0x001f._0x001b = string.char(9813, 1593, 1605, 1585, 9813)
+_0x001f._0x001c = _0x0013._0x0014(255, (243 - 28), 0)
+_0x001f._0x001a = 14
+_0x001f._0x000b = _0x000e
+local _0x0021 = _0x0008._0x0009(string.char(70, 114, 97, 109, 101))
+_0x0021._0x000f = _0x0010._0x0009(0, 350, 0, (367 - 67))
+_0x0021._0x0011 = _0x0010._0x0009(0.5, -(214 - 39), 0.5, -150)
+_0x0021._0x0012 = _0x0013._0x0014(0, 20, 40)
+_0x0021._0x0020 = 0.15
+_0x0021._0x0015 = 2
+_0x0021._0x0016 = _0x0013._0x0014(0, (450 / 3), (100 + 100))
+_0x0021._0x001d = true
+_0x0021._0x001e = true
+_0x0021._0x0022 = false
+_0x0021._0x000b = _0x0007
+local _0x0023 = _0x0008._0x0009(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108))
+_0x0023._0x000f = _0x0010._0x0009(1, 0, 0, 35)
+_0x0023._0x0011 = _0x0010._0x0009(0, 0, 0, 2)
+_0x0023._0x0020 = 1
+_0x0023._0x0017 = _0x0018._0x0017._0x0019
+_0x0023._0x001b = string.char(55357, 56589, 32, 69, 83, 80, 32, 65, 100, 118, 97, 110, 99, 101, 100)
+_0x0023._0x001c = _0x0013._0x0014(0, 200, 255)
+_0x0023._0x001a = (11 + 11)
+_0x0023._0x000b = _0x0021
+local _0x0024 = _0x0008._0x0009(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108))
+_0x0024._0x000f = _0x0010._0x0009(0.5, 0, 0, (50 / 2))
+_0x0024._0x0011 = _0x0010._0x0009(0.5, 0, 0, 2)
+_0x0024._0x0020 = 1
+_0x0024._0x0017 = _0x0018._0x0017._0x0019
+_0x0024._0x001b = string.char(9813, 1575, 1604, 1605, 1591, 1608, 1585, 32, 1593, 1605, 1585, 9813)
+_0x0024._0x001c = _0x0013._0x0014(255, (860 / 4), 0)
+_0x0024._0x001a = (8 + 8)
+_0x0024._0x0025 = _0x0018._0x0025._0x0026
+_0x0024._0x000b = _0x0021
+local _0x0027 = _0x0008._0x0009(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108))
+_0x0027._0x000f = _0x0010._0x0009(1, 0, 0, 25)
+_0x0027._0x0011 = _0x0010._0x0009(0, 0, 0.9, 0)
+_0x0027._0x0020 = 1
+_0x0027._0x0017 = _0x0018._0x0017._0x0019
+_0x0027._0x001b = string.char(1589, 1606, 1593, 32, 1576, 1608, 1575, 1587, 1591, 1577, 32, 9813, 1593, 1605, 1585, 9813)
+_0x0027._0x001c = _0x0013._0x0014(255, (296 - 81), 0)
+_0x0027._0x001a = (93 - 77)
+_0x0027._0x0025 = _0x0018._0x0025._0x0028
+_0x0027._0x000b = _0x0021
+local _0x0029 = {string.char(69, 83, 80), string.char(1573, 1593, 1583, 1575, 1583, 1575, 1578), string.char(1605, 1593, 1604, 1608, 1605, 1575, 1578)}
+local _0x002a = {}
+local _0x002b = string.char(69, 83, 80)
+local _0x002c = _0x0008._0x0009(string.char(70, 114, 97, 109, 101))
+_0x002c._0x000f = _0x0010._0x0009(0.9, 0, 0.65, 0)
+_0x002c._0x0011 = _0x0010._0x0009(0.05, 0, 0.28, 0)
+_0x002c._0x0020 = 1
+_0x002c._0x000b = _0x0021
+for _0x002d, _0x002e in ipairs(_0x0029) do
+local _0x002f = _0x0008._0x0009(string.char(84, 101, 120, 116, 66, 117, 116, 116, 111, 110))
+_0x002f._0x000f = _0x0010._0x0009(0.3, 0, 0, 25)
+_0x002f._0x0011 = _0x0010._0x0009(0.05 + (_0x002d-1) * 0.32, 0, 0.15, 0)
+_0x002f._0x0012 = _0x0013._0x0014((60 / 2), (100 / 2), 70)
+_0x002f._0x001c = _0x0013._0x0014(255, 255, 255)
+_0x002f._0x0017 = _0x0018._0x0017._0x0019
+_0x002f._0x001a = 14
+_0x002f._0x001b = _0x002e
+_0x002f._0x000b = _0x0021
+_0x002a[_0x002e] = _0x002f
+_0x002f._0x0030:_0x0031(function()
+_0x002b = _0x002e
+for _0x0032, _0x0033 in pairs(_0x002a) do
+_0x0033._0x0012 = _0x0013._0x0014((90 / 3), 50, (93 - 23))
 end
-
--- ================== متغيرات التحكم ==================
-local espEnabled = true
-local showDistance = true
-local showHealth = false
-local espColor = Color3.fromRGB(128, 0, 255)
-local outlineColor = Color3.fromRGB(255, 255, 255)
-local espTransparency = 0.3
-
-local frameColors = {
-    Color3.fromRGB(0, 20, 40),
-    Color3.fromRGB(180, 0, 0),
-    Color3.fromRGB(0, 150, 0),
-    Color3.fromRGB(0, 0, 180),
-    Color3.fromRGB(180, 180, 0),
-    Color3.fromRGB(128, 0, 180),
-    Color3.fromRGB(0, 180, 180),
-    Color3.fromRGB(180, 128, 0),
+_0x002f._0x0012 = _0x0013._0x0014(0, 100, 150)
+_0x0034(_0x002e)
+end)
+end
+local _0x0035 = true
+local _0x0036 = true
+local _0x0037 = false
+local _0x0038 = _0x0013._0x0014((256 / 2), 0, 255)
+local _0x0039 = _0x0013._0x0014((330 - 75), (127 + 128), 255)
+local _0x003a = 0.3
+local _0x003b = {
+_0x0013._0x0014(0, 20, 40),
+_0x0013._0x0014((540 / 3), 0, 0),
+_0x0013._0x0014(0, 150, 0),
+_0x0013._0x0014(0, 0, 180),
+_0x0013._0x0014(180, 180, 0),
+_0x0013._0x0014(128, 0, (228 - 48)),
+_0x0013._0x0014(0, 180, (90 + 90)),
+_0x0013._0x0014((540 / 3), 128, 0),
 }
-local frameColorIndex = 1
-
--- ================== نظام إدارة ESP ==================
-local espObjects = {}
-
-local function removeESP(plr)
-    if espObjects[plr] then
-        pcall(function()
-            if espObjects[plr].innerBox then espObjects[plr].innerBox:Destroy() end
-            if espObjects[plr].outerBox then espObjects[plr].outerBox:Destroy() end
-            if espObjects[plr].highlight then espObjects[plr].highlight:Destroy() end
-        end)
-        espObjects[plr] = nil
-    end
-end
-
-local function createESP(plr)
-    if plr == player then return end
-    removeESP(plr)
-
-    local char = plr.Character
-    if not char then return end
-    local root = char:WaitForChild("HumanoidRootPart", 3)
-    if not root then return end
-
-    local innerBox = Instance.new("BoxHandleAdornment")
-    innerBox.Size = Vector3.new(3.5, 5.5, 1.5)
-    innerBox.CFrame = root.CFrame
-    innerBox.Color3 = espColor
-    innerBox.Transparency = espTransparency
-    innerBox.AlwaysOnTop = true
-    innerBox.ZIndex = 2
-    innerBox.Parent = root
-
-    local outerBox = Instance.new("BoxHandleAdornment")
-    outerBox.Size = Vector3.new(4, 6, 2)
-    outerBox.CFrame = root.CFrame
-    outerBox.Color3 = outlineColor
-    outerBox.Transparency = 0.4
-    outerBox.AlwaysOnTop = true
-    outerBox.ZIndex = 1
-    outerBox.Parent = root
-
-    local highlight = Instance.new("Highlight")
-    highlight.Parent = char
-    highlight.Enabled = espEnabled
-    highlight.FillColor = espColor
-    highlight.FillTransparency = espTransparency
-    highlight.OutlineColor = outlineColor
-    highlight.OutlineTransparency = 0.3
-
-    espObjects[plr] = {
-        innerBox = innerBox,
-        outerBox = outerBox,
-        highlight = highlight,
-        root = root
-    }
-end
-
--- ================== ربط الأحداث المباشرة ==================
-local function setupPlayer(plr)
-    if plr == player then return end
-    
-    if plr.Character then
-        createESP(plr)
-    end
-    
-    plr.CharacterAdded:Connect(function()
-        task.wait(0.5)
-        if espEnabled then
-            createESP(plr)
-        end
-    end)
-    
-    plr.CharacterRemoving:Connect(function()
-        removeESP(plr)
-    end)
-end
-
-for _, plr in ipairs(Players:GetPlayers()) do
-    setupPlayer(plr)
-end
-
-Players.PlayerAdded:Connect(setupPlayer)
-Players.PlayerRemoving:Connect(removeESP)
-
--- ================== تحديث الحركة بمعدل FPS اللعبة ==================
-RunService.RenderStepped:Connect(function()
-    for plr, data in pairs(espObjects) do
-        if data.root and data.root.Parent then
-            data.innerBox.CFrame = data.root.CFrame
-            data.outerBox.CFrame = data.root.CFrame
-            data.innerBox.Visible = espEnabled
-            data.outerBox.Visible = espEnabled
-            if data.highlight then
-                data.highlight.Enabled = espEnabled
-            end
-        else
-            removeESP(plr)
-        end
-    end
+local _0x003c = 1
+local _0x003d = {}
+local function _0x003e(_0x003f)
+if _0x003d[_0x003f] then
+pcall(function()
+if _0x003d[_0x003f]._0x0040 then _0x003d[_0x003f]._0x0040:_0x0041() end
+if _0x003d[_0x003f]._0x0042 then _0x003d[_0x003f]._0x0042:_0x0041() end
+if _0x003d[_0x003f]._0x0043 then _0x003d[_0x003f]._0x0043:_0x0041() end
 end)
-
--- ================== تحديث المحتوى حسب التبويب ==================
-function updateContent(tab)
-    for _, child in ipairs(contentFrame:GetChildren()) do
-        child:Destroy()
-    end
-
-    if tab == "ESP" then
-        local btnToggle = Instance.new("TextButton")
-        btnToggle.Size = UDim2.new(0.8, 0, 0, 40)
-        btnToggle.Position = UDim2.new(0.1, 0, 0.1, 0)
-        btnToggle.BackgroundColor3 = espEnabled and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(150, 0, 0)
-        btnToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
-        btnToggle.Font = Enum.Font.GothamBold
-        btnToggle.TextSize = 18
-        btnToggle.Text = espEnabled and "✅ ESP مفعّل" or "❌ ESP معطّل"
-        btnToggle.Parent = contentFrame
-        
-        btnToggle.MouseButton1Click:Connect(function()
-            espEnabled = not espEnabled
-            btnToggle.Text = espEnabled and "✅ ESP مفعّل" or "❌ ESP معطّل"
-            btnToggle.BackgroundColor3 = espEnabled and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(150, 0, 0)
-        end)
-
-    elseif tab == "إعدادات" then
-        local colorFrameBtn = Instance.new("TextButton")
-        colorFrameBtn.Size = UDim2.new(0.8, 0, 0, 35)
-        colorFrameBtn.Position = UDim2.new(0.1, 0, 0.2, 0)
-        colorFrameBtn.BackgroundColor3 = Color3.fromRGB(100, 50, 150)
-        colorFrameBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-        colorFrameBtn.Font = Enum.Font.Gotham
-        colorFrameBtn.TextSize = 16
-        colorFrameBtn.Text = "🎨 تغيير لون الواجهة"
-        colorFrameBtn.Parent = contentFrame
-        
-        colorFrameBtn.MouseButton1Click:Connect(function()
-            frameColorIndex = frameColorIndex % #frameColors + 1
-            frame.BackgroundColor3 = frameColors[frameColorIndex]
-            colorFrameBtn.BackgroundColor3 = frameColors[frameColorIndex]
-        end)
-
-    elseif tab == "معلومات" then
-        local info = Instance.new("TextLabel")
-        info.Size = UDim2.new(0.9, 0, 0.8, 0)
-        info.Position = UDim2.new(0.05, 0, 0.05, 0)
-        info.BackgroundTransparency = 1
-        info.Font = Enum.Font.Gotham
-        info.Text = "🔍 ESP Advanced\n♕المطور عمر♕\n\nالإصدار: 2.2 (سلس وسريع)\n\nميزات:\n- تلوين الجسم بالبنفسجي الشفاف\n- إطار أبيض شفاف حول الجسم\n- أداء عالي بدون تقطيع (Smooth 60 FPS)\n- زر تغيير لون الواجهة\n\nصنع بواسطة ♕عمر♕"
-        info.TextColor3 = Color3.fromRGB(255, 255, 255)
-        info.TextSize = 14
-        info.TextXAlignment = Enum.TextXAlignment.Left
-        info.Parent = contentFrame
-    end
+_0x003d[_0x003f] = nil
 end
-
--- ================== التحكم بالزر الجانبي ==================
-local isOpen = false
-toggleBtn.MouseButton1Click:Connect(function()
-    isOpen = not isOpen
-    frame.Visible = isOpen
-    toggleBtn.Text = isOpen and "✕" or "ESP"
-    if isOpen then
-        updateContent(currentTab)
-        tabButtons[currentTab].BackgroundColor3 = Color3.fromRGB(0, 100, 150)
-    end
+end
+local function _0x0044(_0x003f)
+if _0x003f == _0x0005 then return end
+_0x003e(_0x003f)
+local char = _0x003f._0x0045
+if not char then return end
+local _0x0046 = char:_0x0047(string.char(72, 117, 109, 97, 110, 111, 105, 100, 82, 111, 111, 116, 80, 97, 114, 116), 3)
+if not _0x0046 then return end
+local _0x0040 = _0x0008._0x0009(string.char(66, 111, 120, 72, 97, 110, 100, 108, 101, 65, 100, 111, 114, 110, 109, 101, 110, 116))
+_0x0040._0x000f = _0x0048._0x0009((35 / 10), (2 + 3.5), 1.5)
+_0x0040._0x0049 = _0x0046._0x0049
+_0x0040._0x0013 = _0x0038
+_0x0040._0x004a = _0x003a
+_0x0040._0x004b = true
+_0x0040._0x004c = 2
+_0x0040._0x000b = _0x0046
+local _0x0042 = _0x0008._0x0009(string.char(66, 111, 120, 72, 97, 110, 100, 108, 101, 65, 100, 111, 114, 110, 109, 101, 110, 116))
+_0x0042._0x000f = _0x0048._0x0009(4, 6, 2)
+_0x0042._0x0049 = _0x0046._0x0049
+_0x0042._0x0013 = _0x0039
+_0x0042._0x004a = 0.4
+_0x0042._0x004b = true
+_0x0042._0x004c = 1
+_0x0042._0x000b = _0x0046
+local _0x0043 = _0x0008._0x0009(string.char(72, 105, 103, 104, 108, 105, 103, 104, 116))
+_0x0043._0x000b = char
+_0x0043._0x004d = _0x0035
+_0x0043._0x004e = _0x0038
+_0x0043._0x004f = _0x003a
+_0x0043._0x0050 = _0x0039
+_0x0043._0x0051 = 0.3
+_0x003d[_0x003f] = {
+_0x0040 = _0x0040,
+_0x0042 = _0x0042,
+_0x0043 = _0x0043,
+_0x0046 = _0x0046
+}
+end
+local function _0x0052(_0x003f)
+if _0x003f == _0x0005 then return end
+if _0x003f._0x0045 then
+_0x0044(_0x003f)
+end
+_0x003f._0x0053:_0x0031(function()
+_0x0054._0x0055(0.5)
+if _0x0035 then
+_0x0044(_0x003f)
+end
 end)
-
--- تعيين التبويب الافتراضي
-tabButtons["ESP"].BackgroundColor3 = Color3.fromRGB(0, 100, 150)
-updateContent("ESP")
-
-print("✅ ESP Advanced v2.2 تم التشغيل بنجاح | ♕المطور عمر♕")
+_0x003f._0x0056:_0x0031(function()
+_0x003e(_0x003f)
+end)
+end
+for _0x0032, _0x003f in ipairs(_0x0001:_0x0057()) do
+_0x0052(_0x003f)
+end
+_0x0001._0x0058:_0x0031(_0x0052)
+_0x0001._0x0059:_0x0031(_0x003e)
+_0x0004._0x005b:_0x0031(function()
+for _0x003f, _0x005c in pairs(_0x003d) do
+if _0x005c._0x0046 and _0x005c._0x0046._0x000b then
+_0x005c._0x0040._0x0049 = _0x005c._0x0046._0x0049
+_0x005c._0x0042._0x0049 = _0x005c._0x0046._0x0049
+_0x005c._0x0040._0x0022 = _0x0035
+_0x005c._0x0042._0x0022 = _0x0035
+if _0x005c._0x0043 then
+_0x005c._0x0043._0x004d = _0x0035
+end
+else
+_0x003e(_0x003f)
+end
+end
+end)
+function _0x0034(_0x005d)
+for _0x0032, _0x005e in ipairs(_0x002c:_0x005f()) do
+_0x005e:_0x0041()
+end
+if _0x005d == string.char(69, 83, 80) then
+local _0x0060 = _0x0008._0x0009(string.char(84, 101, 120, 116, 66, 117, 116, 116, 111, 110))
+_0x0060._0x000f = _0x0010._0x0009(0.8, 0, 0, (20 + 20))
+_0x0060._0x0011 = _0x0010._0x0009(0.1, 0, 0.1, 0)
+_0x0060._0x0012 = _0x0035 and _0x0013._0x0014(0, 150, 0) or _0x0013._0x0014(150, 0, 0)
+_0x0060._0x001c = _0x0013._0x0014((127 + 128), 255, 255)
+_0x0060._0x0017 = _0x0018._0x0017._0x0019
+_0x0060._0x001a = (73 - 55)
+_0x0060._0x001b = _0x0035 and string.char(9989, 32, 69, 83, 80, 32, 1605, 1601, 1593, 1617, 1604) or string.char(10060, 32, 69, 83, 80, 32, 1605, 1593, 1591, 1617, 1604)
+_0x0060._0x000b = _0x002c
+_0x0060._0x0030:_0x0031(function()
+_0x0035 = not _0x0035
+_0x0060._0x001b = _0x0035 and string.char(9989, 32, 69, 83, 80, 32, 1605, 1601, 1593, 1617, 1604) or string.char(10060, 32, 69, 83, 80, 32, 1605, 1593, 1591, 1617, 1604)
+_0x0060._0x0012 = _0x0035 and _0x0013._0x0014(0, (167 - 17), 0) or _0x0013._0x0014(150, 0, 0)
+end)
+elseif _0x005d == string.char(1573, 1593, 1583, 1575, 1583, 1575, 1578) then
+local _0x0061 = _0x0008._0x0009(string.char(84, 101, 120, 116, 66, 117, 116, 116, 111, 110))
+_0x0061._0x000f = _0x0010._0x0009(0.8, 0, 0, 35)
+_0x0061._0x0011 = _0x0010._0x0009(0.1, 0, 0.2, 0)
+_0x0061._0x0012 = _0x0013._0x0014(100, (25 + 25), 150)
+_0x0061._0x001c = _0x0013._0x0014((290 - 35), 255, (127 + 128))
+_0x0061._0x0017 = _0x0018._0x0017._0x0062
+_0x0061._0x001a = (48 / 3)
+_0x0061._0x001b = string.char(55356, 57256, 32, 1578, 1594, 1610, 1610, 1585, 32, 1604, 1608, 1606, 32, 1575, 1604, 1608, 1575, 1580, 1607, 1577)
+_0x0061._0x000b = _0x002c
+_0x0061._0x0030:_0x0031(function()
+_0x003c = _0x003c % #_0x003b + 1
+_0x0021._0x0012 = _0x003b[_0x003c]
+_0x0061._0x0012 = _0x003b[_0x003c]
+end)
+elseif _0x005d == string.char(1605, 1593, 1604, 1608, 1605, 1575, 1578) then
+local _0x0063 = _0x0008._0x0009(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108))
+_0x0063._0x000f = _0x0010._0x0009(0.9, 0, 0.8, 0)
+_0x0063._0x0011 = _0x0010._0x0009(0.05, 0, 0.05, 0)
+_0x0063._0x0020 = 1
+_0x0063._0x0017 = _0x0018._0x0017._0x0062
+_0x0063._0x001b = string.char(55357, 56589, 32, 69, 83, 80, 32, 65, 100, 118, 97, 110, 99, 101, 100, 10, 9813, 1575, 1604, 1605, 1591, 1608, 1585, 32, 1593, 1605, 1585, 9813, 10, 10, 1575, 1604, 1573, 1589, 1583, 1575, 1585, 58, 32, 50, 46, 50, 32, 40, 1587, 1604, 1587, 32, 1608, 1587, 1585, 1610, 1593, 41, 10, 10, 1605, 1610, 1586, 1575, 1578, 58, 10, 45, 32, 1578, 1604, 1608, 1610, 1606, 32, 1575, 1604, 1580, 1587, 1605, 32, 1576, 1575, 1604, 1576, 1606, 1601, 1587, 1580, 1610, 32, 1575, 1604, 1588, 1601, 1575, 1601, 10, 45, 32, 1573, 1591, 1575, 1585, 32, 1571, 1576, 1610, 1590, 32, 1588, 1601, 1575, 1601, 32, 1581, 1608, 1604, 32, 1575, 1604, 1580, 1587, 1605, 10, 45, 32, 1571, 1583, 1575, 1569, 32, 1593, 1575, 1604, 1610, 32, 1576, 1583, 1608, 1606, 32, 1578, 1602, 1591, 1610, 1593, 32, 40, 83, 109, 111, 111, 116, 104, 32, 54, 48, 32, 70, 80, 83, 41, 10, 45, 32, 1586, 1585, 32, 1578, 1594, 1610, 1610, 1585, 32, 1604, 1608, 1606, 32, 1575, 1604, 1608, 1575, 1580, 1607, 1577, 10, 10, 1589, 1606, 1593, 32, 1576, 1608, 1575, 1587, 1591, 1577, 32, 9813, 1593, 1605, 1585, 9813)
+_0x0063._0x001c = _0x0013._0x0014(255, (510 / 2), (331 - 76))
+_0x0063._0x001a = (28 / 2)
+_0x0063._0x0025 = _0x0018._0x0025._0x0028
+_0x0063._0x000b = _0x002c
+end
+end
+local _0x0064 = false
+_0x000e._0x0030:_0x0031(function()
+_0x0064 = not _0x0064
+_0x0021._0x0022 = _0x0064
+_0x000e._0x001b = _0x0064 and string.char(10005) or string.char(69, 83, 80)
+if _0x0064 then
+_0x0034(_0x002b)
+_0x002a[_0x002b]._0x0012 = _0x0013._0x0014(0, 100, 150)
+end
+end)
+_0x002a[string.char(69, 83, 80)]._0x0012 = _0x0013._0x0014(0, (176 - 76), (300 / 2))
+_0x0034(string.char(69, 83, 80))
+print(string.char(9989, 32, 69, 83, 80, 32, 65, 100, 118, 97, 110, 99, 101, 100, 32, 118, 50, 46, 50, 32, 1578, 1605, 32, 1575, 1604, 1578, 1588, 1594, 1610, 1604, 32, 1576, 1606, 1580, 1575, 1581, 32, 124, 32, 9813, 1575, 1604, 1605, 1591, 1608, 1585, 32, 1593, 1605, 1585, 9813))
